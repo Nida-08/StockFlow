@@ -1,0 +1,1209 @@
+
+/* =================================
+   STOCKFLOW - GLOBAL DESIGN
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+/* =================================
+   DASHBOARD LAYOUT
+================================= */
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: #172554;
+  color: white;
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 35px;
+  padding: 0 12px;
+  letter-spacing: -0.5px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 7px;
+  color: #dbeafe;
+  background: transparent;
+}
+
+.nav-item:hover {
+  background: #263b75;
+}
+
+.nav-item.active {
+  background: white;
+  color: #172554;
+  font-weight: bold;
+}
+
+.logout-button {
+  margin-top: auto;
+  padding: 12px;
+  border-radius: 7px;
+  background: #dc2626;
+  color: white;
+}
+
+.logout-button:hover {
+  background: #b91c1c;
+}
+
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  overflow-x: hidden;
+}
+
+/* =================================
+   DASHBOARD HEADER
+================================= */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.welcome-section {
+  margin-bottom: 28px;
+}
+
+.welcome-section h1,
+.dashboard-header h1 {
+  color: #172554;
+}
+
+/* =================================
+   SUMMARY CARDS
+================================= */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.summary-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+.summary-card h3 {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.summary-card h2 {
+  color: #172554;
+  font-size: 28px;
+  margin-bottom: 0;
+}
+
+/* =================================
+   DASHBOARD CHARTS
+================================= */
+
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 30px 0;
+}
+
+.chart-card {
+  min-width: 0;
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+.chart-card h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  color: #172554;
+}
+
+.chart-card p {
+  margin: 0 0 15px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* =================================
+   COMMON MODULE PAGE STYLES
+================================= */
+
+.products-page,
+.categories-page,
+.storage-page,
+.stock-movements-page,
+.reports-page,
+.settings-page,
+.page-placeholder {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.products-page h1,
+.categories-page h1,
+.storage-page h1,
+.stock-movements-page h1,
+.reports-page h1,
+.settings-page h1,
+.page-placeholder h1,
+.page-placeholder h2 {
+  color: #172554;
+  margin-bottom: 12px;
+}
+
+.products-page > p,
+.categories-page > p,
+.storage-page > p,
+.stock-movements-page > p,
+.reports-page > p,
+.settings-page > p {
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+/* =================================
+   FORMS AND INPUTS
+================================= */
+
+.products-page form,
+.categories-page form,
+.storage-page form,
+.stock-movements-page form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #1e293b;
+  outline: none;
+  margin-bottom: 12px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+input:disabled {
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.products-page button,
+.categories-page button,
+.storage-page button,
+.stock-movements-page button,
+.reports-page button,
+.settings-page button,
+.page-placeholder button {
+  background: #172554;
+  color: white;
+  padding: 11px 17px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.products-page button:hover,
+.categories-page button:hover,
+.storage-page button:hover,
+.stock-movements-page button:hover,
+.reports-page button:hover,
+.settings-page button:hover,
+.page-placeholder button:hover {
+  background: #263b75;
+}
+
+/* =================================
+   TABLES
+================================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-top: 18px;
+}
+
+thead {
+  background: #f1f5f9;
+}
+
+th {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+}
+
+th, td {
+  padding: 14px 13px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+td {
+  color: #475569;
+  font-size: 14px;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* =================================
+   SETTINGS PAGE
+================================= */
+
+.settings-page {
+  max-width: 950px;
+}
+
+.settings-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 22px 0;
+}
+
+.settings-card h2 {
+  color: #172554;
+  font-size: 19px;
+  margin-bottom: 20px;
+}
+
+.settings-card input,
+.settings-card select {
+  max-width: 100%;
+}
+
+.settings-card button {
+  margin-top: 8px;
+}
+
+.settings-card p {
+  color: #64748b;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+/* =================================
+   REPORTS PAGE
+================================= */
+
+.reports-page {
+  overflow-x: hidden;
+}
+
+.reports-page button {
+  margin: 5px;
+}
+
+/* =================================
+   LOGIN AND REGISTER
+================================= */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 16px;
+  background: #f1f5f9;
+}
+
+.app > h1 {
+  color: #172554;
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.app > p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 5px 25px rgba(15, 23, 42, 0.08);
+}
+
+.login-card h2 {
+  color: #172554;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.login-card > p {
+  color: #64748b;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.login-card label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  outline: none;
+  margin-bottom: 8px;
+}
+
+.login-card input:focus {
+  border-color: #2563eb;
+}
+
+.login-card form button {
+  width: 100%;
+  padding: 12px;
+  background: #172554;
+  color: white;
+  border-radius: 7px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.login-card form button:hover {
+  background: #263b75;
+}
+
+.login-card .register-text {
+  color: #64748b;
+  text-align: center;
+  font-size: 14px;
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+.login-card .register-text a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1000px) {
+  .dashboard-charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .brand {
+    margin-bottom: 15px;
+  }
+
+  .sidebar-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .logout-button {
+    margin-top: 15px;
+  }
+
+  .dashboard-main {
+    padding: 16px;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-charts {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 22px;
+  }
+
+  .chart-card {
+    padding: 16px;
+  }
+
+  .products-page,
+  .categories-page,
+  .storage-page,
+  .stock-movements-page,
+  .reports-page,
+  .settings-page,
+  .page-placeholder {
+    padding: 17px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 24px 18px;
+  }
+
+  .app > h1 {
+    font-size: 29px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-card {
+    padding: 17px;
+  }
+}
+
+
+
+/* =========================
+   STOCKFLOW DARK THEME
+========================= */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background: #111827;
+  color: #f3f4f6;
+}
+
+html[data-theme="dark"] body {
+  background: #111827;
+  color: #f3f4f6;
+}
+
+html[data-theme="dark"] .dashboard-layout,
+html[data-theme="dark"] .dashboard-main,
+html[data-theme="dark"] .settings-page,
+html[data-theme="dark"] .products-page,
+html[data-theme="dark"] .categories-page,
+html[data-theme="dark"] .storage-page,
+html[data-theme="dark"] .reports-page,
+html[data-theme="dark"] .stock-movements-page {
+  background: #111827;
+  color: #f3f4f6;
+}
+
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .summary-card,
+html[data-theme="dark"] .chart-card,
+html[data-theme="dark"] .settings-card,
+html[data-theme="dark"] .page-placeholder {
+  background: #1f2937;
+  color: #f9fafb;
+  border-color: #374151;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: #374151;
+  color: #f9fafb;
+  border: 1px solid #4b5563;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #9ca3af;
+}
+
+html[data-theme="dark"] table {
+  color: #f3f4f6;
+}
+
+html[data-theme="dark"] th,
+html[data-theme="dark"] td {
+  border-color: #374151;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] label,
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3 {
+  color: #f3f4f6;
+}
+
+html[data-theme="dark"] .nav-item {
+  color: #d1d5db;
+}
+
+html[data-theme="dark"] .nav-item:hover {
+  background: #374151;
+}
+
+html[data-theme="dark"] button {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .login-card {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+
+/* =========================
+   DARK THEME TABLES
+========================= */
+
+html[data-theme="dark"] table {
+  background-color: #1f2937;
+  color: #f9fafb;
+  border-collapse: collapse;
+}
+
+html[data-theme="dark"] thead {
+  background-color: #111827;
+}
+
+html[data-theme="dark"] th {
+  background-color: #263449;
+  color: #ffffff;
+  border: 1px solid #374151;
+}
+
+html[data-theme="dark"] td {
+  background-color: #1f2937;
+  color: #e5e7eb;
+  border: 1px solid #374151;
+}
+
+html[data-theme="dark"] tbody tr:nth-child(even) td {
+  background-color: #243244;
+}
+
+html[data-theme="dark"] tbody tr:hover td {
+  background-color: #374151;
+}
+
+html[data-theme="dark"] table input,
+html[data-theme="dark"] table select {
+  background-color: #374151;
+  color: #ffffff;
+  border-color: #4b5563;
+}
+
+html[data-theme="dark"] table button {
+  color: #ffffff;
+}
+
+
+/* Dark theme - Stock Movements and all nested tables */
+
+html[data-theme="dark"] .stock-movements-page table,
+html[data-theme="dark"] .reports-page table,
+html[data-theme="dark"] .products-page table,
+html[data-theme="dark"] .categories-page table,
+html[data-theme="dark"] .storage-page table,
+html[data-theme="dark"] .settings-page table {
+  background: #1f2937 !important;
+  color: #f9fafb !important;
+}
+
+html[data-theme="dark"] .stock-movements-page table th,
+html[data-theme="dark"] .reports-page table th {
+  background: #263449 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .stock-movements-page table td,
+html[data-theme="dark"] .reports-page table td {
+  background: #1f2937 !important;
+  color: #e5e7eb !important;
+  border-color: #374151 !important;
+}
+
+html[data-theme="dark"] .stock-movements-page table tbody tr:hover td,
+html[data-theme="dark"] .reports-page table tbody tr:hover td {
+  background: #374151 !important;
+}
+
+
+/* =========================
+   STOCK MOVEMENTS DARK TABLE
+========================= */
+
+html[data-theme="dark"] .stock-movements-page table,
+html[data-theme="dark"] .stock-movements-page th,
+html[data-theme="dark"] .stock-movements-page td {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+  border-color: #374151 !important;
+}
+
+/* =========================
+   STORAGE LOCATIONS DARK INPUTS
+========================= */
+
+html[data-theme="dark"] .storage-page input,
+html[data-theme="dark"] .storage-page select,
+html[data-theme="dark"] .storage-page textarea {
+  background-color: #263449 !important;
+  color: #ffffff !important;
+  border: 1px solid #4b5563 !important;
+}
+
+html[data-theme="dark"] .storage-page input::placeholder,
+html[data-theme="dark"] .storage-page textarea::placeholder {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .storage-page table,
+html[data-theme="dark"] .storage-page th,
+html[data-theme="dark"] .storage-page td {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+  border-color: #374151 !important;
+}
+
+/* Input focus */
+html[data-theme="dark"] .storage-page input:focus,
+html[data-theme="dark"] .storage-page select:focus {
+  outline: 2px solid #60a5fa;
+}
+
+
+/* =================================
+   COMPLETE STORAGE PAGE DARK THEME
+================================= */
+
+html[data-theme="dark"] .storage-page .settings-card,
+html[data-theme="dark"] .storage-page .storage-card,
+html[data-theme="dark"] .storage-page .location-card,
+html[data-theme="dark"] .storage-page .location-form,
+html[data-theme="dark"] .storage-page .locations-container,
+html[data-theme="dark"] .storage-page form,
+html[data-theme="dark"] .storage-page > div {
+  background: #1f2937 !important;
+  color: #f9fafb !important;
+  border-color: #374151 !important;
+  box-shadow: none;
+}
+
+/* All text */
+html[data-theme="dark"] .storage-page h1,
+html[data-theme="dark"] .storage-page h2,
+html[data-theme="dark"] .storage-page h3,
+html[data-theme="dark"] .storage-page p,
+html[data-theme="dark"] .storage-page label,
+html[data-theme="dark"] .storage-page span {
+  color: #f9fafb !important;
+}
+
+/* All input fields */
+html[data-theme="dark"] .storage-page input,
+html[data-theme="dark"] .storage-page select,
+html[data-theme="dark"] .storage-page textarea {
+  background: #374151 !important;
+  color: #ffffff !important;
+  border: 1px solid #4b5563 !important;
+}
+
+/* Tables */
+html[data-theme="dark"] .storage-page table,
+html[data-theme="dark"] .storage-page th,
+html[data-theme="dark"] .storage-page td {
+  background: #1f2937 !important;
+  color: #ffffff !important;
+  border-color: #4b5563 !important;
+}
+
+/* Back button */
+html[data-theme="dark"] .storage-page button:first-child {
+  background: #374151 !important;
+  color: #ffffff !important;
+  border-color: #4b5563 !important;
+}
+
+/* Keep primary action button blue */
+html[data-theme="dark"] .storage-page button:not(:first-child) {
+  color: #ffffff;
+}
+
+/* Placeholder */
+html[data-theme="dark"] .storage-page input::placeholder {
+  color: #cbd5e1 !important;
+}
+
+
+/* =====================================
+   STOCKFLOW PRODUCTS - DARK THEME
+===================================== */
+
+.products-page.dark-theme {
+  background: #111827;
+  color: #f9fafb;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.products-page.dark-theme header p {
+  color: #9ca3af;
+}
+
+.products-page.dark-theme h1,
+.products-page.dark-theme h2 {
+  color: #f9fafb;
+}
+
+.products-page.dark-theme .products-actions,
+.products-page.dark-theme .products-form {
+  background: #1f2937;
+  color: #f9fafb;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.products-page.dark-theme label {
+  display: block;
+  color: #e5e7eb;
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+
+.products-page.dark-theme input,
+.products-page.dark-theme textarea,
+.products-page.dark-theme select {
+  background: #374151;
+  color: #f9fafb;
+  border: 1px solid #4b5563;
+  border-radius: 7px;
+  padding: 10px;
+}
+
+.products-page.dark-theme input::placeholder,
+.products-page.dark-theme textarea::placeholder {
+  color: #9ca3af;
+}
+
+.products-page.dark-theme button {
+  cursor: pointer;
+}
+
+.products-page.dark-theme .products-table-wrapper {
+  overflow-x: auto;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 10px;
+}
+
+.products-page.dark-theme table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #f9fafb;
+  background: #1f2937;
+}
+
+.products-page.dark-theme th {
+  background: #374151;
+  color: #f9fafb;
+  padding: 13px;
+  text-align: left;
+}
+
+.products-page.dark-theme td {
+  padding: 13px;
+  border-bottom: 1px solid #374151;
+  color: #e5e7eb;
+}
+
+.products-page.dark-theme tbody tr:hover {
+  background: #273449;
+}
+
+.products-page.dark-theme .products-error {
+  background: #451a1a;
+  color: #fecaca;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.products-page.dark-theme .products-success {
+  background: #123c2a;
+  color: #bbf7d0;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* Keep stock status badges readable */
+.products-page.dark-theme .stock-badge.in-stock {
+  color: #86efac;
+}
+
+.products-page.dark-theme .stock-badge.low-stock {
+  color: #fde68a;
+}
+
+.products-page.dark-theme .stock-badge.out-of-stock {
+  color: #fca5a5;
+}
+
+
+/* =====================================
+   STOCKFLOW CATEGORIES - DARK THEME
+===================================== */
+
+.categories-page.dark-theme {
+  background: #111827;
+  color: #f9fafb;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.categories-page.dark-theme h1,
+.categories-page.dark-theme h2 {
+  color: #f9fafb;
+}
+
+.categories-page.dark-theme header p {
+  color: #9ca3af;
+}
+
+.categories-page.dark-theme .categories-actions,
+.categories-page.dark-theme .categories-form {
+  background: #1f2937;
+  color: #f9fafb;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.categories-page.dark-theme label {
+  display: block;
+  color: #e5e7eb;
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+
+.categories-page.dark-theme input,
+.categories-page.dark-theme select {
+  background: #374151;
+  color: #f9fafb;
+  border: 1px solid #4b5563;
+  border-radius: 7px;
+  padding: 10px;
+}
+
+.categories-page.dark-theme input::placeholder {
+  color: #9ca3af;
+}
+
+.categories-page.dark-theme button {
+  cursor: pointer;
+}
+
+.categories-page.dark-theme .categories-table-wrapper {
+  overflow-x: auto;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 10px;
+}
+
+.categories-page.dark-theme table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #f9fafb;
+  background: #1f2937;
+}
+
+.categories-page.dark-theme th {
+  background: #374151;
+  color: #f9fafb;
+  padding: 13px;
+  text-align: left;
+}
+
+.categories-page.dark-theme td {
+  padding: 13px;
+  border-bottom: 1px solid #374151;
+  color: #e5e7eb;
+}
+
+.categories-page.dark-theme tbody tr:hover {
+  background: #273449;
+}
+
+.categories-page.dark-theme .categories-error {
+  background: #451a1a;
+  color: #fecaca;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.categories-page.dark-theme .categories-success {
+  background: #123c2a;
+  color: #bbf7d0;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+
+/* =====================================
+   STOCKFLOW REPORTS - DARK THEME
+===================================== */
+
+.reports-page {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.reports-page.dark-theme {
+  background: #111827;
+  color: #f9fafb;
+}
+
+.reports-page.dark-theme h1,
+.reports-page.dark-theme h2,
+.reports-page.dark-theme h3 {
+  color: #f9fafb;
+}
+
+.reports-page.dark-theme p {
+  color: #9ca3af;
+}
+
+.reports-page.dark-theme .reports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.reports-page.dark-theme .report-content {
+  background: #1f2937;
+  color: #f9fafb;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 20px;
+}
+
+.reports-page.dark-theme .report-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reports-page.dark-theme .report-tabs button {
+  padding: 11px 16px;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  background: #1f2937;
+  color: #e5e7eb;
+  cursor: pointer;
+}
+
+.reports-page.dark-theme .report-tabs button.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.reports-page.dark-theme button {
+  cursor: pointer;
+}
+
+.reports-page.dark-theme .report-content > button,
+.reports-page.dark-theme .reports-header button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 16px;
+  margin-top: 12px;
+}
+
+.reports-page.dark-theme .report-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  margin: 16px 0;
+}
+
+.reports-page.dark-theme .report-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  background: #1f2937;
+}
+
+.reports-page.dark-theme .report-table th {
+  background: #374151;
+  color: #f9fafb;
+  padding: 13px;
+  text-align: left;
+}
+
+.reports-page.dark-theme .report-table td {
+  padding: 13px;
+  color: #e5e7eb;
+  border-bottom: 1px solid #374151;
+}
+
+.reports-page.dark-theme .report-table tbody tr:hover {
+  background: #273449;
+}
+
+.reports-page.dark-theme .report-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 18px 0;
+}
+
+.reports-page.dark-theme .report-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #e5e7eb;
+}
+
+.reports-page.dark-theme .report-filters input {
+  padding: 10px;
+  border: 1px solid #4b5563;
+  border-radius: 7px;
+  background: #374151;
+  color: #f9fafb;
+}
+
+.reports-page.dark-theme .reports-error {
+  background: #451a1a;
+  color: #fecaca;
+  padding: 12px;
+  border-radius: 8px;
+}
